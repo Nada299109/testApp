@@ -1,59 +1,49 @@
 import { useState } from 'react'
 import './App.css'
-import User from './User.jsx'
+import Button from './Button'
+import Resultat from './Resultat'
 
 function App() {
-  
-let users = [
-  {
-    name:"alice",
-    image:"https://htmlstream.com/preview/unify-v2.6/assets/img-temp/400x450/img5.jpg",
-    role:"admin",
-    email:"name@gmail.com"
-  }, 
-  {
-    name:"bob",
-    image :"https://www.bnl.gov/today/body_pics/2017/06/StephanHruszkewycz-hr.jpg",
-    role:"admin",
-    email:'bob@gmail.com'
-  },
-  {
-    name:"charlie",
-    image :"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnS1o3mO3S_Nkfw1WAGaRJ6KaOGgODpfoOsA&s",
-    role:"admin",
-    email:'charlie@gmail.com'
+  const [value1, setValue1] = useState(0)
+  const [value2, setValue2] = useState(0)
+  const [result, setResult] = useState(0)
+  const changeValue1 = (val)=>{
+   setValue1(val.target.value)
   }
-
-]
-const [show,setShow] = useState(true)
-
-function showUsers(){
-  setShow(true)
-}
-function hideUsers(){
-  setShow(false)
-}
+  const changeValue2 = (val) => {
+    setValue2(val.target.value)
+  }
+  const Addition = () => {
+    setResult (parseInt(value1) + parseInt(value2))
+  }
+  const Multiplication = () => {
+    setResult(parseInt(value1) * parseInt(value2))
+  }
+  const Subtraction = () => {
+    setResult(parseInt(value1) - parseInt(value2))
+  }
+  const Division = () => {
+    setResult(parseInt(value1) / parseInt(value2))
+  }
 
   return (
     <div className="App">
-        {/* <select className="max-w-40" name="day_of_the_week">
-        <option>show</option>
-        <option>hide</option>
-  
-      </select> */}
-      <div className='buttons'>  
-        <button onClick={showUsers}>Show</button>
-      <button onClick={hideUsers}>hide</button>
-      </div>
-    
-{show==true ?   <div className="cards">
-
-   {users.map((user,index) => <User key={index} name={user.name} image={user.image} role={user.role} email={user.email}></User>)  }
-   
-
-
-    </div>: <div className='no-users'>No users to show</div>}
+      <div className='flex'>      
+      {/* <Button value={1}></Button>
+      <Button value={2}></Button>
+      <Button value={"+"}></Button> */}
       
+      <input className='bg-gray-200 rounded-xl text-black p-2 m-2' type="text" placeholder='Input 1' onChange = {changeValue1 } valeur = {value1}/>
+      <input className='bg-gray-200 rounded-xl text-black p-2 m-2' type="text" placeholder='Input 2' onChange = {changeValue2} valeur = {value2}/>
+      <button className='bg-blue-500 rounded-xl text-white p-2 m-2' onClick = {Addition}>+</button>
+      <button className='bg-blue-500 rounded-xl text-white p-2 m-2' onClick={Multiplication}>*</button>
+      <button className='bg-blue-500 rounded-xl text-white p-2 m-2' onClick = {Subtraction}>-</button>  
+      <button className='bg-blue-500 rounded-xl text-white p-2 m-2' onClick={Division}>/</button>
+      </div>
+      <Resultat result={result}></Resultat>
+    
+
+
     </div>
   )
 }
